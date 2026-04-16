@@ -1,0 +1,61 @@
+
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -1,7 +1,18 @@
+ install_data('webcamapplet.plugin',
+-  install_dir: get_option('datadir') / 'budgie-desktop/plugins'
++  install_dir: PLUGINS_INSTALL_DIR
+ )
+ 
+ install_data('io.grnbk.webcamapplet.gschema.xml',
+   install_dir: join_paths(get_option('datadir'), 'glib-2.0', 'schemas')
+-)
+\ No newline at end of file
++)
++
++install_data(
++  'webcam-colorbalance.svg',
++  'webcam-disabled.svg',
++  'webcam-enabled.svg',
++  'webcam-exposure.svg',
++  'webcam-miscsettings.svg',
++  'webcam-orientation.svg',
++  'webcam-zoomfocus.svg',
++  install_dir : join_paths(get_option('datadir'), 'icons', 'hicolor', '16x16', 'status')
++)
+--- a/meson.build
++++ b/meson.build
+@@ -6,5 +6,9 @@
+ )
+ 
+ vapidir = join_paths(meson.project_source_root(), 'vapi')
++prefix = get_option('prefix')
++libdir = join_paths(prefix, get_option('libdir'))
++budgielib = get_option('budgielib')
++PLUGINS_INSTALL_DIR = join_paths(libdir, 'budgie-desktop', 'plugins', 'budgie-webcam')
+ subdir('src')
+-subdir('data')
+\ No newline at end of file
++subdir('data')
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -1,5 +1,5 @@
+ # Webcam Applet build
+-budgie_dep = dependency('budgie-1.0', required: true)
++budgie_dep = dependency(budgielib, required: true)
+ gtk_dep = dependency('gtk+-3.0')
+ glib_dep = dependency('glib-2.0')
+ gudev_dep = dependency('gudev-1.0')
+@@ -29,5 +29,6 @@
+ shared_library('webcamapplet',
+   applet_webcam_sources,
+   dependencies: applet_webcam_deps,
++  install_dir: PLUGINS_INSTALL_DIR,
+   install: true
+-)
+\ No newline at end of file
++)
+--- /dev/null
++++ b/meson_options.txt
+@@ -0,0 +1 @@
++option('budgielib', type: 'string', value : 'budgie-1.0', description: 'version of budgie library to compile with')
