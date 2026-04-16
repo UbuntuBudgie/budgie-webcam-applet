@@ -1,0 +1,31 @@
+Source: budgie-webcam-applet
+Section: misc
+Maintainer: David Mohammed <fossfreedom@ubuntu.com>
+Build-Depends:
+ debhelper (>= 13),
+ budgie-core-dev,
+ libglib2.0-dev,
+ libgtk-3-dev,
+ libgudev-1.0-dev,
+ libgtk-layer-shell-dev,
+ meson,
+ v4l-utils,
+ valac,
+Standards-Version: 4.7.2
+Homepage: https://github.com/pgroenbaek/budgie-webcam-applet
+Vcs-Git: https://github.com/pgroenbaek/budgie-webcam-applet.git
+Vcs-Browser: https://github.com/pgroenbaek/budgie-webcam-applet
+
+Package: budgie-webcam-applet
+Architecture: any
+Depends:
+ v4l-utils,
+ ${misc:Depends},
+ ${shlibs:Depends}
+Description: Budgie applet to adjust webcam settings
+ This Budgie panel applet provides easy access to common webcam controls
+ like exposure, color balance, and focus.
+ .
+ The applet communicates directly with the device drivers using the Linux
+ ioctl system call, and only shows controls that are actually available for
+ each specific device.
